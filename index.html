@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="お金の余力">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="お金の余力">
+
+  <title>お金の余力</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: auto;
+      padding: 22px 16px 40px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 8px 0 4px;
+    }
+
+    .sub {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 3px 14px #0f172a12;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+      margin: 13px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      font-size: 21px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .result {
+      margin-top: 18px;
+      text-align: center;
+      padding: 22px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 20px;
+    }
+
+    .result small {
+      opacity: .7;
+    }
+
+    .amount {
+      font-size: 40px;
+      font-weight: 900;
+      margin: 5px 0;
+    }
+
+    .status {
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .mini {
+      background: #e2e8f0;
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .mini b {
+      display: block;
+      font-size: 16px;
+      margin-top: 3px;
+    }
+
+    .daily {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      text-align: center;
+    }
+
+    .daily-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .daily-amount {
+      font-size: 32px;
+      font-weight: 900;
+      color: #047857;
+      margin: 5px 0;
+    }
+
+    .daily-days {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .buy {
+      margin-top: 18px;
+    }
+
+    .buyout {
+      font-weight: 800;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .buydaily {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .note {
+      text-align: center;
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+
+      body {
+        background: #020617;
+        color: #f8fafc;
+      }
+
+      .box {
+        background: #111827;
+      }
+
+      .sub,
+      .note {
+        color: #94a3b8;
+      }
+
+      input {
+        background: #1f2937;
+        color: #fff;
+        border-color: #475569;
+      }
+
+      .mini {
+        background: #1e293b;
+      }
+
+      .daily {
+        background: #052e2b;
+        border-color: #065f46;
+      }
+
+      .daily-title,
+      .daily-amount {
+        color: #4ade80;
+      }
+
+      .daily-days {
+        color: #94a3b8;
+      }
+
+      .buyout {
+        background: #1e293b;
+      }
+
+      .buydaily {
+        background: #052e2b;
+        color: #4ade80;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="app">
+
+  <h1>💰 お金の余力</h1>
+
+  <div class="sub">
+    死守ラインを守りながら「今いくら使える？」を確認
+  </div>
+
+  <section class="box">
+
+    <label>いま持ってるお金</label>
+    <input
+      id="bal"
+      type="number"
+      inputmode="numeric"
+      min="0"
+    >
+
+    <label>次の給料までに入るお金</label>
+    <input
+      id="inc"
+      type="number"
+      inputmode="numeric"
+      min="0"
+    >
+
+    <label>これから確実に出ていくお金</label>
+    <input
+      id="cost"
+      type="number"
+      inputmode="numeric"
+      min="0"
+    >
+
+    <label>最低これだけは残す</label>
+    <input
+      id="keep"
+      type="number"
+      inputmode="numeric"
+      min="0"
+    >
+
+    <label>📅 次の給料日</label>
+    <input
+      id="payday"
+      type="date"
+    >
+
+    <div class="result">
+
+      <small>🔥 今使ってOKな余力</small>
+
+      <div class="amount" id="room">
+        ¥0
+      </div>
+
+      <div class="status" id="status">
+      </div>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="mini">
+        支出後残高
+        <b id="after"></b>
+      </div>
+
+      <div class="mini">
+        死守ライン
+        <b id="keepout"></b>
+      </div>
+
+    </div>
+
+    <div class="daily">
+
+      <div class="daily-title">
+        ☕ 1日あたり使える金額
+      </div>
+
+      <div class="daily-amount" id="daily">
+        −
+      </div>
+
+      <div class="daily-days" id="days">
+        次の給料日を入力してな
+      </div>
+
+    </div>
+
+
+    <div class="buy">
+
+      <label>🛒 欲しいものはいくら？</label>
+
+      <input
+        id="buy"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        placeholder="例：8000"
+      >
+
+      <div class="buyout" id="buyout">
+        金額を入れると判定するで
+      </div>
+
+      <div class="buydaily" id="buydaily">
+        買った後の日割り予算もここに出るで
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="note">
+    入力内容はこの端末のブラウザ内に保存されます。
+  </div>
+
+</main>
+
+
+<script>
+
+(() => {
+
+  const $ = id =>
+    document.getElementById(id);
+
+
+  const saveIds = [
+    'bal',
+    'inc',
+    'cost',
+    'keep',
+    'buy',
+    'payday'
+  ];
+
+
+  const defaults = {
+    bal: 100000,
+    inc: 0,
+    cost: 0,
+    keep: 50000,
+    buy: '',
+    payday: ''
+  };
+
+
+  const yen = n => {
+
+    const value =
+      Math.round(n);
+
+    return (
+      value < 0 ? '-' : ''
+    ) +
+    '¥' +
+    Math.abs(value)
+      .toLocaleString('ja-JP');
+
+  };
+
+
+  saveIds.forEach(id => {
+
+    const saved =
+      localStorage.getItem(
+        'yoryoku_' + id
+      );
+
+    $(id).value =
+      saved !== null
+        ? saved
+        : defaults[id];
+
+  });
+
+
+  function number(id) {
+
+    const value =
+      Number($(id).value);
+
+    return Number.isFinite(value)
+      ? Math.max(0, value)
+      : 0;
+
+  }
+
+
+  function daysUntilPayday() {
+
+    const value =
+      $('payday').value;
+
+    if (!value) {
+      return null;
+    }
+
+
+    const today =
+      new Date();
+
+    today.setHours(
+      0,
+      0,
+      0,
+      0
+    );
+
+
+    const paydayParts =
+      value.split('-');
+
+    const payday =
+      new Date(
+        Number(paydayParts[0]),
+        Number(paydayParts[1]) - 1,
+        Number(paydayParts[2])
+      );
+
+    payday.setHours(
+      0,
+      0,
+      0,
+      0
+    );
+
+
+    const difference =
+      payday.getTime() -
+      today.getTime();
+
+
+    /*
+      今日も予算を使う日として含める。
+
+      例：
+      給料日が明日なら
+      今日 + 明日の2日分として計算。
+    */
+
+    const days =
+      Math.floor(
+        difference /
+        86400000
+      ) + 1;
+
+
+    if (days <= 0) {
+      return 0;
+    }
+
+
+    return days;
+
+  }
+
+
+  function calc() {
+
+    saveIds.forEach(id => {
+
+      localStorage.setItem(
+        'yoryoku_' + id,
+        $(id).value
+      );
+
+    });
+
+
+    const balance =
+      number('bal');
+
+    const income =
+      number('inc');
+
+    const cost =
+      number('cost');
+
+    const keep =
+      number('keep');
+
+    const buy =
+      number('buy');
+
+
+    const after =
+      balance +
+      income -
+      cost;
+
+
+    const room =
+      after -
+      keep;
+
+
+    const remain =
+      room -
+      buy;
+
+
+    const days =
+      daysUntilPayday();
+
+
+    $('room').textContent =
+      yen(room);
+
+
+    $('after').textContent =
+      yen(after);
+
+
+    $('keepout').textContent =
+      yen(keep);
+
+
+
+    /*
+      余力判定
+    */
+
+    if (room >= 30000) {
+
+      $('status').textContent =
+        '◎ 余裕あり';
+
+      $('status').style.color =
+        '#4ade80';
+
+    }
+
+    else if (room >= 10000) {
+
+      $('status').textContent =
+        '○ まだ余力あり';
+
+      $('status').style.color =
+        '#facc15';
+
+    }
+
+    else if (room >= 0) {
+
+      $('status').textContent =
+        '△ そろそろ慎重に';
+
+      $('status').style.color =
+        '#fb923c';
+
+    }
+
+    else {
+
+      $('status').textContent =
+        '⚠ 死守ライン割れ';
+
+      $('status').style.color =
+        '#f87171';
+
+    }
+
+
+
+    /*
+      日割り
+    */
+
+    if (days === null) {
+
+      $('daily').textContent =
+        '−';
+
+      $('days').textContent =
+        '次の給料日を入力してな';
+
+    }
+
+    else if (days === 0) {
+
+      $('daily').textContent =
+        '−';
+
+      $('days').textContent =
+        '給料日を今日以降に設定してな';
+
+    }
+
+    else {
+
+      const dailyBudget =
+        Math.max(0, room) /
+        days;
+
+
+      $('daily').textContent =
+        yen(dailyBudget) +
+        ' / 日';
+
+
+      $('days').textContent =
+        '今日を含めてあと ' +
+        days +
+        '日';
+
+    }
+
+
+
+    /*
+      買い物判定
+    */
+
+    if ($('buy').value === '') {
+
+      $('buyout').textContent =
+        '金額を入れると判定するで';
+
+
+      $('buydaily').textContent =
+        '買った後の日割り予算もここに出るで';
+
+    }
+
+    else {
+
+      if (remain >= 30000) {
+
+        $('buyout').textContent =
+          '◎ 買っても余力 ' +
+          yen(remain);
+
+      }
+
+      else if (remain >= 0) {
+
+        $('buyout').textContent =
+          '△ 買えるけど、残り余力 ' +
+          yen(remain);
+
+      }
+
+      else {
+
+        $('buyout').textContent =
+          '⚠ 今買うと死守ラインを ' +
+          yen(
+            Math.abs(remain)
+          ) +
+          ' 割る';
+
+      }
+
+
+
+      /*
+        買い物後の日割り
+      */
+
+      if (
+        days !== null &&
+        days > 0
+      ) {
+
+        const dailyAfterBuy =
+          Math.max(
+            0,
+            remain
+          ) /
+          days;
+
+
+        $('buydaily').textContent =
+          '🛒 買った後は ' +
+          yen(dailyAfterBuy) +
+          ' / 日';
+
+      }
+
+      else {
+
+        $('buydaily').textContent =
+          '給料日を入れると買った後の日割りも出るで';
+
+      }
+
+    }
+
+  }
+
+
+  saveIds.forEach(id => {
+
+    $(id).addEventListener(
+      'input',
+      calc
+    );
+
+    $(id).addEventListener(
+      'change',
+      calc
+    );
+
+  });
+
+
+  calc();
+
+})();
+
+</script>
+
+</body>
+</html>

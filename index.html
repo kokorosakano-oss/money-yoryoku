@@ -1,0 +1,3016 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="お金の余力">
+<meta name="apple-mobile-web-app-title" content="お金の余力">
+<title>お金の余力</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #020617;
+  color: #f8fafc;
+}
+
+.app {
+  max-width: 520px;
+  margin: auto;
+  padding: 20px 14px 48px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 6px 0;
+}
+
+.sub,
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.card {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 22px;
+  padding: 17px;
+  margin-top: 15px;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.label,
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 12px 0 6px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #1e293b;
+  color: #fff;
+  font-size: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.primary {
+  background: #2563eb;
+  color: #fff;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.danger {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+.ghost {
+  background: #334155;
+  color: #fff;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.total {
+  text-align: center;
+  background: #0f172a;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.total strong {
+  display: block;
+  font-size: 38px;
+  margin-top: 4px;
+}
+
+.parking {
+  background: #172554;
+  border-color: #1d4ed8;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.weekday {
+  margin: 0;
+}
+
+.weekday input {
+  position: absolute;
+  opacity: 0;
+}
+
+.weekday span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 42px;
+  border-radius: 10px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  font-weight: 900;
+}
+
+.weekday input:checked + span {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.result {
+  text-align: center;
+  background: #0f172a;
+  padding: 22px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.result .amount {
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.status {
+  font-weight: 900;
+  color: #facc15;
+}
+
+.daily {
+  text-align: center;
+  background: #052e2b;
+  border: 1px solid #047857;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 12px;
+  color: #4ade80;
+}
+
+.daily strong {
+  display: block;
+  font-size: 32px;
+  margin: 4px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.mini {
+  background: #1e293b;
+  border-radius: 13px;
+  padding: 11px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.mini b {
+  display: block;
+  font-size: 16px;
+  margin-top: 3px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tabs button {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.tabs button.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.chartWrap {
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px;
+  margin-top: 10px;
+}
+
+.chartWrap canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.entry {
+  background: #1e293b;
+  border-radius: 13px;
+  padding: 12px;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.entry small {
+  color: #94a3b8;
+  display: block;
+  margin-top: 4px;
+}
+
+.entry .amt {
+  font-weight: 900;
+}
+
+.expense {
+  color: #fb7185;
+}
+
+.income {
+  color: #4ade80;
+}
+
+.transfer {
+  color: #60a5fa;
+}
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 18px;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.note {
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+@media(max-width:370px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .amount {
+    font-size: 34px !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<h1>💰 お金の余力</h1>
+
+<div class="sub">
+口座・PayPay・財布、帳簿、余力推移をまとめて管理
+</div>
+
+
+<section class="card">
+
+<div class="title">
+💼 お金の置き場所
+</div>
+
+<div class="muted">
+入力すると合計残高と余力へ反映されます。
+</div>
+
+<div class="grid3">
+
+<div>
+<label for="bank">
+🏦 口座
+</label>
+
+<input
+  id="bank"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+
+<div>
+<label for="paypay">
+📱 PayPay
+</label>
+
+<input
+  id="paypay"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+
+<div>
+<label for="cash">
+👛 財布
+</label>
+
+<input
+  id="cash"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+</div>
+
+
+<div class="total">
+
+<span>
+合計残高
+</span>
+
+<strong id="assetTotal">
+¥0
+</strong>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+⚙️ 余力設定
+</div>
+
+<label for="incomeFuture">
+次の給料までに入る予定のお金
+</label>
+
+<input
+  id="incomeFuture"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="fixedCost">
+その他、これから確実に出ていくお金
+</label>
+
+<input
+  id="fixedCost"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="keep">
+最低これだけは残す
+</label>
+
+<input
+  id="keep"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="payday">
+📅 次の給料日
+</label>
+
+<input
+  id="payday"
+  type="date">
+
+</section>
+
+
+<section class="card parking">
+
+<div class="title">
+🚗 コインパーキング
+</div>
+
+<div class="muted">
+給料日の前日までの対象曜日を自動集計。
+帳簿で「駐車場」を記録した日は支払済みとして残り日数から除外します。
+</div>
+
+
+<label for="parkingPrice">
+1日あたりの駐車料金
+</label>
+
+<input
+  id="parkingPrice"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<div class="label">
+使う曜日
+</div>
+
+
+<div class="weekdays">
+
+<label class="weekday">
+<input id="day1" type="checkbox">
+<span>月</span>
+</label>
+
+<label class="weekday">
+<input id="day2" type="checkbox">
+<span>火</span>
+</label>
+
+<label class="weekday">
+<input id="day3" type="checkbox">
+<span>水</span>
+</label>
+
+<label class="weekday">
+<input id="day4" type="checkbox">
+<span>木</span>
+</label>
+
+<label class="weekday">
+<input id="day5" type="checkbox">
+<span>金</span>
+</label>
+
+<label class="weekday">
+<input id="day6" type="checkbox">
+<span>土</span>
+</label>
+
+<label class="weekday">
+<input id="day0" type="checkbox">
+<span>日</span>
+</label>
+
+</div>
+
+
+<div class="summary">
+
+<div class="mini">
+残り駐車日数
+<b id="parkingDays">
+−
+</b>
+</div>
+
+<div class="mini">
+駐車場確保額
+<b id="parkingTotal">
+¥0
+</b>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="result">
+
+<span>
+🔥 今使ってOKな余力
+</span>
+
+<div
+  id="room"
+  class="amount">
+¥0
+</div>
+
+<div
+  id="status"
+  class="status">
+</div>
+
+</div>
+
+
+<div class="summary">
+
+<div class="mini">
+支出後残高
+<b id="after">
+¥0
+</b>
+</div>
+
+<div class="mini">
+死守ライン
+<b id="keepOut">
+¥0
+</b>
+</div>
+
+</div>
+
+
+<div class="daily">
+
+☕ 1日あたり使える金額
+
+<strong id="daily">
+−
+</strong>
+
+<span id="daysText">
+給料日を入力してな
+</span>
+
+</div>
+
+
+<label for="wish">
+🛒 欲しいものはいくら？
+</label>
+
+<input
+  id="wish"
+  type="number"
+  inputmode="numeric"
+  min="0"
+  placeholder="例：9680">
+
+
+<div
+  class="mini"
+  style="margin-top:9px">
+
+<b id="wishResult">
+金額を入れると判定するで
+</b>
+
+<span id="wishDaily">
+</span>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+🧾 帳簿に追加
+</div>
+
+
+<div class="tabs">
+
+<button
+  type="button"
+  class="active"
+  data-type="expense">
+支出
+</button>
+
+<button
+  type="button"
+  data-type="income">
+収入
+</button>
+
+<button
+  type="button"
+  data-type="transfer">
+振替
+</button>
+
+</div>
+
+
+<div class="row">
+
+<div>
+
+<label for="txDate">
+日付
+</label>
+
+<input
+  id="txDate"
+  type="date">
+
+</div>
+
+
+<div>
+
+<label for="txAmount">
+金額
+</label>
+
+<input
+  id="txAmount"
+  type="number"
+  inputmode="numeric"
+  min="1">
+
+</div>
+
+</div>
+
+
+<div id="normalFields">
+
+<div class="row">
+
+<div>
+
+<label for="txAccount">
+支払元・入金先
+</label>
+
+<select id="txAccount">
+
+<option value="bank">
+口座
+</option>
+
+<option value="paypay">
+PayPay
+</option>
+
+<option value="cash">
+財布
+</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label for="txCategory">
+カテゴリ
+</label>
+
+<select id="txCategory">
+
+<option>
+食費
+</option>
+
+<option>
+駐車場
+</option>
+
+<option>
+娯楽
+</option>
+
+<option>
+買い物
+</option>
+
+<option>
+給与・収入
+</option>
+
+<option>
+その他
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+  id="transferFields"
+  class="hidden">
+
+<div class="row">
+
+<div>
+
+<label for="txFrom">
+振替元
+</label>
+
+<select id="txFrom">
+
+<option value="bank">
+口座
+</option>
+
+<option value="paypay">
+PayPay
+</option>
+
+<option value="cash">
+財布
+</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label for="txTo">
+振替先
+</label>
+
+<select id="txTo">
+
+<option value="paypay">
+PayPay
+</option>
+
+<option value="bank">
+口座
+</option>
+
+<option value="cash">
+財布
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+
+<label for="txMemo">
+メモ
+</label>
+
+<input
+  id="txMemo"
+  type="text"
+  placeholder="例：昼食、ゲーム、チャージ">
+
+
+<button
+  type="button"
+  id="addTx"
+  class="primary">
+記録する
+</button>
+
+
+<div
+  id="txError"
+  class="error"
+  aria-live="polite">
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+📈 余力の推移
+</div>
+
+<div class="muted">
+帳簿を記録した日の余力を折れ線で表示します。
+</div>
+
+
+<div class="chartWrap">
+
+<canvas
+  id="chart"
+  width="460"
+  height="220">
+</canvas>
+
+</div>
+
+
+<div class="summary">
+
+<div class="mini">
+帳簿の支出合計
+<b id="expenseTotal">
+¥0
+</b>
+</div>
+
+<div class="mini">
+帳簿の収入合計
+<b id="incomeTotal">
+¥0
+</b>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+📚 帳簿履歴
+</div>
+
+<div id="ledger">
+</div>
+
+
+<button
+  type="button"
+  id="resetAll"
+  class="danger"
+  style="width:100%;margin-top:15px">
+全データを初期化
+</button>
+
+</section>
+
+
+<div class="note">
+データはこの端末のブラウザ内だけに保存されます。
+PayPay・銀行との自動連携は行いません。
+</div>
+
+</main>
+
+
+<script>
+
+(() => {
+
+
+const $ =
+  id =>
+    document.getElementById(id);
+
+
+const yen =
+  n =>
+    (n < 0 ? '-' : '') +
+    '¥' +
+    Math.abs(
+      Math.round(n)
+    ).toLocaleString(
+      'ja-JP'
+    );
+
+
+const KEY =
+  'moneyYoryokuV5';
+
+
+const defaults = {
+
+  bank: 0,
+
+  paypay: 0,
+
+  cash: 0,
+
+  incomeFuture: 0,
+
+  fixedCost: 0,
+
+  keep: 40000,
+
+  payday: '',
+
+  parkingPrice: 1000,
+
+  days: {
+
+    0: false,
+
+    1: true,
+
+    2: true,
+
+    3: true,
+
+    4: true,
+
+    5: true,
+
+    6: false
+
+  },
+
+  wish: '',
+
+  ledger: [],
+
+  snapshots: []
+
+};
+
+
+let state;
+
+
+try {
+
+  state = {
+
+    ...defaults,
+
+    ...JSON.parse(
+      localStorage.getItem(KEY) ||
+      '{}'
+    )
+
+  };
+
+}
+catch (error) {
+
+  state =
+    JSON.parse(
+      JSON.stringify(
+        defaults
+      )
+    );
+
+}
+
+
+state.days = {
+
+  ...defaults.days,
+
+  ...(state.days || {})
+
+};
+
+
+state.ledger =
+
+  Array.isArray(
+    state.ledger
+  )
+
+    ? state.ledger
+
+    : [];
+
+
+state.snapshots =
+
+  Array.isArray(
+    state.snapshots
+  )
+
+    ? state.snapshots
+
+    : [];
+
+
+let txType =
+  'expense';
+
+
+function numberValue(id) {
+
+  const value =
+    Number(
+      $(id).value
+    );
+
+
+  return Number.isFinite(
+    value
+  )
+
+    ? Math.max(
+        0,
+        value
+      )
+
+    : 0;
+
+}
+
+
+function todayISO() {
+
+  const date =
+    new Date();
+
+
+  return [
+
+    date.getFullYear(),
+
+    String(
+      date.getMonth() + 1
+    ).padStart(
+      2,
+      '0'
+    ),
+
+    String(
+      date.getDate()
+    ).padStart(
+      2,
+      '0'
+    )
+
+  ].join('-');
+
+}
+
+
+function dateToISO(date) {
+
+  return [
+
+    date.getFullYear(),
+
+    String(
+      date.getMonth() + 1
+    ).padStart(
+      2,
+      '0'
+    ),
+
+    String(
+      date.getDate()
+    ).padStart(
+      2,
+      '0'
+    )
+
+  ].join('-');
+
+}
+
+
+function parseDate(value) {
+
+  if (!value) {
+
+    return null;
+
+  }
+
+
+  const parts =
+    value
+      .split('-')
+      .map(Number);
+
+
+  const date =
+    new Date(
+
+      parts[0],
+
+      parts[1] - 1,
+
+      parts[2]
+
+    );
+
+
+  date.setHours(
+    0,
+    0,
+    0,
+    0
+  );
+
+
+  return date;
+
+}
+
+
+function save() {
+
+  localStorage.setItem(
+
+    KEY,
+
+    JSON.stringify(
+      state
+    )
+
+  );
+
+}
+
+
+function loadInputs() {
+
+  [
+
+    'bank',
+
+    'paypay',
+
+    'cash',
+
+    'incomeFuture',
+
+    'fixedCost',
+
+    'keep',
+
+    'payday',
+
+    'parkingPrice',
+
+    'wish'
+
+  ].forEach(id => {
+
+    $(id).value =
+      state[id] ?? '';
+
+  });
+
+
+  for (
+    let i = 0;
+    i < 7;
+    i++
+  ) {
+
+    $('day' + i)
+      .checked =
+      !!state.days[i];
+
+  }
+
+
+  $('txDate')
+    .value =
+    todayISO();
+
+}
+
+
+function syncInputs() {
+
+  [
+
+    'bank',
+
+    'paypay',
+
+    'cash',
+
+    'incomeFuture',
+
+    'fixedCost',
+
+    'keep',
+
+    'payday',
+
+    'parkingPrice',
+
+    'wish'
+
+  ].forEach(id => {
+
+    state[id] =
+      $(id).value;
+
+  });
+
+
+  for (
+    let i = 0;
+    i < 7;
+    i++
+  ) {
+
+    state.days[i] =
+
+      $('day' + i)
+        .checked;
+
+  }
+
+
+  save();
+
+  render();
+
+}
+
+
+function getPaidParkingDates() {
+
+  const paid =
+    new Set();
+
+
+  state.ledger
+    .forEach(item => {
+
+      if (
+
+        item.type ===
+        'expense' &&
+
+        item.category ===
+        '駐車場'
+
+      ) {
+
+        paid.add(
+          item.date
+        );
+
+      }
+
+    });
+
+
+  return paid;
+
+}
+
+
+function parkingCount() {
+
+  const end =
+    parseDate(
+      state.payday
+    );
+
+
+  if (!end) {
+
+    return null;
+
+  }
+
+
+  const date =
+    parseDate(
+      todayISO()
+    );
+
+
+  if (
+    end <= date
+  ) {
+
+    return 0;
+
+  }
+
+
+  const paidDates =
+    getPaidParkingDates();
+
+
+  let count =
+    0;
+
+
+  while (
+    date < end
+  ) {
+
+    const dateString =
+      dateToISO(
+        date
+      );
+
+
+    const weekday =
+      date.getDay();
+
+
+    const isParkingDay =
+      !!state.days[
+        weekday
+      ];
+
+
+    const alreadyPaid =
+      paidDates.has(
+        dateString
+      );
+
+
+    if (
+      isParkingDay &&
+      !alreadyPaid
+    ) {
+
+      count++;
+
+    }
+
+
+    date.setDate(
+      date.getDate() + 1
+    );
+
+  }
+
+
+  return count;
+
+}
+
+
+function dayCount() {
+
+  const end =
+    parseDate(
+      state.payday
+    );
+
+
+  if (!end) {
+
+    return null;
+
+  }
+
+
+  const today =
+    parseDate(
+      todayISO()
+    );
+
+
+  const difference =
+    end.getTime() -
+    today.getTime();
+
+
+  const days =
+    Math.floor(
+      difference /
+      86400000
+    ) + 1;
+
+
+  return Math.max(
+    0,
+    days
+  );
+
+}
+
+
+function metrics() {
+
+  const assets =
+
+    Number(
+      state.bank || 0
+    ) +
+
+    Number(
+      state.paypay || 0
+    ) +
+
+    Number(
+      state.cash || 0
+    );
+
+
+  const parkingDays =
+    parkingCount();
+
+
+  const parking =
+    (parkingDays ?? 0) *
+    Number(
+      state.parkingPrice || 0
+    );
+
+
+  const after =
+
+    assets +
+
+    Number(
+      state.incomeFuture || 0
+    ) -
+
+    Number(
+      state.fixedCost || 0
+    ) -
+
+    parking;
+
+
+  const room =
+
+    after -
+
+    Number(
+      state.keep || 0
+    );
+
+
+  return {
+
+    assets,
+
+    parkingDays,
+
+    parking,
+
+    after,
+
+    room,
+
+    days:
+      dayCount()
+
+  };
+
+}
+
+
+function recordSnapshot() {
+
+  const m =
+    metrics();
+
+
+  const date =
+    todayISO();
+
+
+  const last =
+    state.snapshots[
+      state.snapshots.length - 1
+    ];
+
+
+  if (
+    last &&
+    last.date === date
+  ) {
+
+    last.room =
+      m.room;
+
+  }
+
+  else {
+
+    state.snapshots.push({
+
+      date,
+
+      room:
+        m.room
+
+    });
+
+  }
+
+
+  if (
+    state.snapshots.length >
+    90
+  ) {
+
+    state.snapshots =
+
+      state.snapshots
+        .slice(-90);
+
+  }
+
+}
+
+
+function render() {
+
+  const m =
+    metrics();
+
+
+  $('assetTotal')
+    .textContent =
+    yen(
+      m.assets
+    );
+
+
+  $('parkingDays')
+    .textContent =
+
+    m.parkingDays ===
+    null
+
+      ? '−'
+
+      : m.parkingDays +
+        '日';
+
+
+  $('parkingTotal')
+    .textContent =
+    yen(
+      m.parking
+    );
+
+
+  $('room')
+    .textContent =
+    yen(
+      m.room
+    );
+
+
+  $('after')
+    .textContent =
+    yen(
+      m.after
+    );
+
+
+  $('keepOut')
+    .textContent =
+    yen(
+      Number(
+        state.keep || 0
+      )
+    );
+
+
+  if (
+    m.room >=
+    30000
+  ) {
+
+    $('status')
+      .textContent =
+      '◎ 余裕あり';
+
+
+    $('status')
+      .style.color =
+      '#4ade80';
+
+  }
+
+  else if (
+    m.room >=
+    10000
+  ) {
+
+    $('status')
+      .textContent =
+      '○ まだ余力あり';
+
+
+    $('status')
+      .style.color =
+      '#facc15';
+
+  }
+
+  else if (
+    m.room >=
+    0
+  ) {
+
+    $('status')
+      .textContent =
+      '△ そろそろ慎重に';
+
+
+    $('status')
+      .style.color =
+      '#fb923c';
+
+  }
+
+  else {
+
+    $('status')
+      .textContent =
+      '⚠ 死守ライン割れ';
+
+
+    $('status')
+      .style.color =
+      '#f87171';
+
+  }
+
+
+  if (
+    m.days ===
+    null
+  ) {
+
+    $('daily')
+      .textContent =
+      '−';
+
+
+    $('daysText')
+      .textContent =
+      '給料日を入力してな';
+
+  }
+
+  else if (
+    m.days ===
+    0
+  ) {
+
+    $('daily')
+      .textContent =
+      '−';
+
+
+    $('daysText')
+      .textContent =
+      '給料日を今日以降に設定してな';
+
+  }
+
+  else {
+
+    const daily =
+      Math.max(
+        0,
+        m.room
+      ) /
+      m.days;
+
+
+    $('daily')
+      .textContent =
+      yen(
+        daily
+      ) +
+      ' / 日';
+
+
+    $('daysText')
+      .textContent =
+      '今日を含めてあと ' +
+      m.days +
+      '日';
+
+  }
+
+
+  const wish =
+    Number(
+      state.wish ||
+      0
+    );
+
+
+  if (
+    state.wish ===
+    ''
+  ) {
+
+    $('wishResult')
+      .textContent =
+      '金額を入れると判定するで';
+
+
+    $('wishDaily')
+      .textContent =
+      '';
+
+  }
+
+  else {
+
+    const remaining =
+
+      m.room -
+      wish;
+
+
+    if (
+      remaining <
+      0
+    ) {
+
+      $('wishResult')
+        .textContent =
+
+        '⚠ 死守ラインを ' +
+
+        yen(
+          Math.abs(
+            remaining
+          )
+        ) +
+
+        ' 割る';
+
+    }
+
+    else if (
+      remaining <
+      10000
+    ) {
+
+      $('wishResult')
+        .textContent =
+
+        '△ 買えるけど、残り余力 ' +
+
+        yen(
+          remaining
+        );
+
+    }
+
+    else {
+
+      $('wishResult')
+        .textContent =
+
+        '◎ 買っても余力 ' +
+
+        yen(
+          remaining
+        );
+
+    }
+
+
+    if (
+      m.days >
+      0
+    ) {
+
+      $('wishDaily')
+        .textContent =
+
+        '　買った後 ' +
+
+        yen(
+
+          Math.max(
+            0,
+            remaining
+          ) /
+
+          m.days
+
+        ) +
+
+        ' / 日';
+
+    }
+
+    else {
+
+      $('wishDaily')
+        .textContent =
+        '';
+
+    }
+
+  }
+
+
+  renderLedger();
+
+  drawChart();
+
+}
+
+
+function accountName(key) {
+
+  return {
+
+    bank:
+      '口座',
+
+    paypay:
+      'PayPay',
+
+    cash:
+      '財布'
+
+  }[key] || key;
+
+}
+
+
+function escapeHtml(text) {
+
+  return String(text)
+    .replace(
+
+      /[&<>"']/g,
+
+      character => ({
+
+        '&':
+          '&amp;',
+
+        '<':
+          '&lt;',
+
+        '>':
+          '&gt;',
+
+        '"':
+          '&quot;',
+
+        "'":
+          '&#39;'
+
+      }[character])
+
+    );
+
+}
+
+
+function renderLedger() {
+
+  let expenses =
+    0;
+
+
+  let incomes =
+    0;
+
+
+  state.ledger
+    .forEach(item => {
+
+      if (
+        item.type ===
+        'expense'
+      ) {
+
+        expenses +=
+          item.amount;
+
+      }
+
+
+      if (
+        item.type ===
+        'income'
+      ) {
+
+        incomes +=
+          item.amount;
+
+      }
+
+    });
+
+
+  $('expenseTotal')
+    .textContent =
+    yen(
+      expenses
+    );
+
+
+  $('incomeTotal')
+    .textContent =
+    yen(
+      incomes
+    );
+
+
+  const box =
+    $('ledger');
+
+
+  if (
+    !state.ledger.length
+  ) {
+
+    box.innerHTML =
+      '<div class="empty">' +
+      'まだ記録はありません' +
+      '</div>';
+
+
+    return;
+
+  }
+
+
+  box.innerHTML =
+
+    [...state.ledger]
+      .reverse()
+      .map(item => {
+
+        const cssClass =
+          item.type;
+
+
+        const sign =
+
+          item.type ===
+          'expense'
+
+            ? '-'
+
+            : item.type ===
+              'income'
+
+              ? '+'
+
+              : '↔';
+
+
+        const info =
+
+          item.type ===
+          'transfer'
+
+            ? accountName(
+                item.from
+              ) +
+
+              ' → ' +
+
+              accountName(
+                item.to
+              )
+
+            : accountName(
+                item.account
+              ) +
+
+              '・' +
+
+              item.category;
+
+
+        return `
+
+        <div class="entry">
+
+          <div>
+
+            <b>
+
+            ${item.date}
+
+            　
+
+            ${escapeHtml(
+              item.memo ||
+              item.category ||
+              '記録'
+            )}
+
+            </b>
+
+            <small>
+            ${info}
+            </small>
+
+          </div>
+
+
+          <div>
+
+            <span class="amt ${cssClass}">
+
+            ${sign}${yen(
+              item.amount
+            )}
+
+            </span>
+
+            <br>
+
+            <button
+              type="button"
+              class="ghost del"
+              data-id="${item.id}"
+              style="padding:6px 9px;margin-top:5px">
+
+              削除
+
+            </button>
+
+          </div>
+
+        </div>
+
+        `;
+
+      })
+      .join('');
+
+
+  box
+    .querySelectorAll(
+      '.del'
+    )
+    .forEach(button => {
+
+      button
+        .addEventListener(
+
+          'click',
+
+          () =>
+
+            deleteTransaction(
+              button.dataset.id
+            )
+
+        );
+
+    });
+
+}
+
+
+function addTransaction() {
+
+  const amount =
+    numberValue(
+      'txAmount'
+    );
+
+
+  const date =
+    $('txDate')
+      .value;
+
+
+  const memo =
+    $('txMemo')
+      .value
+      .trim();
+
+
+  $('txError')
+    .textContent =
+    '';
+
+
+  if (
+    !date ||
+    amount <= 0
+  ) {
+
+    $('txError')
+      .textContent =
+      '日付と1円以上の金額を入力してな';
+
+
+    return;
+
+  }
+
+
+  const transaction = {
+
+    id:
+      Date.now()
+        .toString(),
+
+    type:
+      txType,
+
+    date,
+
+    amount,
+
+    memo
+
+  };
+
+
+  if (
+    txType ===
+    'transfer'
+  ) {
+
+    transaction.from =
+      $('txFrom')
+        .value;
+
+
+    transaction.to =
+      $('txTo')
+        .value;
+
+
+    if (
+      transaction.from ===
+      transaction.to
+    ) {
+
+      $('txError')
+        .textContent =
+        '振替元と振替先は別にしてな';
+
+
+      return;
+
+    }
+
+
+    if (
+
+      Number(
+        state[
+          transaction.from
+        ] || 0
+      )
+
+      <
+
+      amount
+
+    ) {
+
+      $('txError')
+        .textContent =
+        '振替元の残高が足りへんで';
+
+
+      return;
+
+    }
+
+
+    state[
+      transaction.from
+    ] =
+
+      Number(
+
+        state[
+          transaction.from
+        ] || 0
+
+      ) -
+
+      amount;
+
+
+    state[
+      transaction.to
+    ] =
+
+      Number(
+
+        state[
+          transaction.to
+        ] || 0
+
+      ) +
+
+      amount;
+
+  }
+
+  else {
+
+    transaction.account =
+      $('txAccount')
+        .value;
+
+
+    transaction.category =
+      $('txCategory')
+        .value;
+
+
+    if (
+      txType ===
+      'expense'
+    ) {
+
+      if (
+
+        Number(
+
+          state[
+            transaction.account
+          ] || 0
+
+        )
+
+        <
+
+        amount
+
+      ) {
+
+        $('txError')
+          .textContent =
+          '選んだ支払元の残高が足りへんで';
+
+
+        return;
+
+      }
+
+
+      state[
+        transaction.account
+      ] =
+
+        Number(
+
+          state[
+            transaction.account
+          ] || 0
+
+        ) -
+
+        amount;
+
+    }
+
+    else {
+
+      state[
+        transaction.account
+      ] =
+
+        Number(
+
+          state[
+            transaction.account
+          ] || 0
+
+        ) +
+
+        amount;
+
+    }
+
+  }
+
+
+  state.ledger
+    .push(
+      transaction
+    );
+
+
+  loadInputs();
+
+
+  recordSnapshot();
+
+
+  save();
+
+
+  $('txAmount')
+    .value =
+    '';
+
+
+  $('txMemo')
+    .value =
+    '';
+
+
+  render();
+
+}
+
+
+function deleteTransaction(id) {
+
+  const index =
+
+    state.ledger
+      .findIndex(
+
+        item =>
+          item.id ===
+          id
+
+      );
+
+
+  if (
+    index <
+    0
+  ) {
+
+    return;
+
+  }
+
+
+  const item =
+    state.ledger[
+      index
+    ];
+
+
+  if (
+    item.type ===
+    'expense'
+  ) {
+
+    state[
+      item.account
+    ] =
+
+      Number(
+
+        state[
+          item.account
+        ] || 0
+
+      ) +
+
+      item.amount;
+
+  }
+
+  else if (
+    item.type ===
+    'income'
+  ) {
+
+    state[
+      item.account
+    ] =
+
+      Math.max(
+
+        0,
+
+        Number(
+
+          state[
+            item.account
+          ] || 0
+
+        ) -
+
+        item.amount
+
+      );
+
+  }
+
+  else {
+
+    state[
+      item.from
+    ] =
+
+      Number(
+
+        state[
+          item.from
+        ] || 0
+
+      ) +
+
+      item.amount;
+
+
+    state[
+      item.to
+    ] =
+
+      Math.max(
+
+        0,
+
+        Number(
+
+          state[
+            item.to
+          ] || 0
+
+        ) -
+
+        item.amount
+
+      );
+
+  }
+
+
+  state.ledger
+    .splice(
+      index,
+      1
+    );
+
+
+  loadInputs();
+
+
+  recordSnapshot();
+
+
+  save();
+
+
+  render();
+
+}
+
+
+function drawChart() {
+
+  const canvas =
+    $('chart');
+
+
+  const context =
+    canvas
+      .getContext(
+        '2d'
+      );
+
+
+  const ratio =
+    window.devicePixelRatio ||
+    1;
+
+
+  const width =
+    canvas.clientWidth ||
+    440;
+
+
+  const height =
+    220;
+
+
+  canvas.width =
+    width *
+    ratio;
+
+
+  canvas.height =
+    height *
+    ratio;
+
+
+  context.scale(
+    ratio,
+    ratio
+  );
+
+
+  context.clearRect(
+    0,
+    0,
+    width,
+    height
+  );
+
+
+  const data =
+
+    state.snapshots.length
+
+      ? state.snapshots
+
+      : [{
+
+          date:
+            todayISO(),
+
+          room:
+            metrics().room
+
+        }];
+
+
+  const values =
+
+    data.map(
+      item =>
+        item.room
+    );
+
+
+  const min =
+    Math.min(
+      0,
+      ...values
+    );
+
+
+  const max =
+    Math.max(
+      1000,
+      ...values
+    );
+
+
+  const padding =
+    30;
+
+
+  const span =
+    max - min ||
+    1;
+
+
+  context.strokeStyle =
+    '#e2e8f0';
+
+
+  context.lineWidth =
+    1;
+
+
+  for (
+    let i = 0;
+    i < 4;
+    i++
+  ) {
+
+    const y =
+
+      padding +
+
+      (
+        height -
+        padding * 2
+      ) *
+
+      i /
+
+      3;
+
+
+    context
+      .beginPath();
+
+
+    context
+      .moveTo(
+        padding,
+        y
+      );
+
+
+    context
+      .lineTo(
+        width - 10,
+        y
+      );
+
+
+    context
+      .stroke();
+
+  }
+
+
+  context.strokeStyle =
+    '#16a34a';
+
+
+  context.lineWidth =
+    3;
+
+
+  context
+    .beginPath();
+
+
+  data.forEach(
+    (item,index) => {
+
+      const x =
+
+        data.length ===
+        1
+
+          ? width / 2
+
+          : padding +
+
+            (
+              width -
+              padding -
+              15
+            ) *
+
+            index /
+
+            (
+              data.length -
+              1
+            );
+
+
+      const y =
+
+        padding +
+
+        (
+          max -
+          item.room
+        ) /
+
+        span *
+
+        (
+          height -
+          padding * 2
+        );
+
+
+      if (
+        index ===
+        0
+      ) {
+
+        context
+          .moveTo(
+            x,
+            y
+          );
+
+      }
+
+      else {
+
+        context
+          .lineTo(
+            x,
+            y
+          );
+
+      }
+
+    });
+
+
+  context
+    .stroke();
+
+
+  context.fillStyle =
+    '#0f172a';
+
+
+  context.font =
+    '11px sans-serif';
+
+
+  context.fillText(
+
+    yen(
+      max
+    ),
+
+    2,
+
+    18
+
+  );
+
+
+  context.fillText(
+
+    yen(
+      min
+    ),
+
+    2,
+
+    height - 8
+
+  );
+
+
+  context.fillText(
+
+    data[0]
+      .date
+      .slice(5),
+
+    padding,
+
+    height - 8
+
+  );
+
+
+  if (
+    data.length >
+    1
+  ) {
+
+    context.fillText(
+
+      data[
+        data.length - 1
+      ]
+      .date
+      .slice(5),
+
+      width - 45,
+
+      height - 8
+
+    );
+
+  }
+
+}
+
+
+[
+  'bank',
+  'paypay',
+  'cash',
+  'incomeFuture',
+  'fixedCost',
+  'keep',
+  'payday',
+  'parkingPrice',
+  'wish'
+]
+.forEach(id => {
+
+  $(id)
+    .addEventListener(
+
+      'input',
+
+      syncInputs
+
+    );
+
+
+  $(id)
+    .addEventListener(
+
+      'change',
+
+      syncInputs
+
+    );
+
+});
+
+
+for (
+  let i = 0;
+  i < 7;
+  i++
+) {
+
+  $('day' + i)
+    .addEventListener(
+
+      'change',
+
+      syncInputs
+
+    );
+
+}
+
+
+document
+  .querySelectorAll(
+    '.tabs button'
+  )
+  .forEach(button => {
+
+    button
+      .addEventListener(
+
+        'click',
+
+        () => {
+
+          document
+            .querySelectorAll(
+              '.tabs button'
+            )
+            .forEach(item => {
+
+              item
+                .classList
+                .remove(
+                  'active'
+                );
+
+            });
+
+
+          button
+            .classList
+            .add(
+              'active'
+            );
+
+
+          txType =
+            button.dataset.type;
+
+
+          $('normalFields')
+            .classList
+            .toggle(
+
+              'hidden',
+
+              txType ===
+              'transfer'
+
+            );
+
+
+          $('transferFields')
+            .classList
+            .toggle(
+
+              'hidden',
+
+              txType !==
+              'transfer'
+
+            );
+
+        }
+
+      );
+
+  });
+
+
+$('addTx')
+  .addEventListener(
+
+    'click',
+
+    addTransaction
+
+  );
+
+
+$('resetAll')
+  .addEventListener(
+
+    'click',
+
+    () => {
+
+      if (
+        confirm(
+          '残高・帳簿・グラフを全部初期化しますか？'
+        )
+      ) {
+
+        localStorage
+          .removeItem(
+            KEY
+          );
+
+
+        location
+          .reload();
+
+      }
+
+    }
+
+  );
+
+
+window
+  .addEventListener(
+
+    'resize',
+
+    drawChart
+
+  );
+
+
+loadInputs();
+
+
+if (
+  !state.snapshots.length
+) {
+
+  recordSnapshot();
+
+  save();
+
+}
+
+
+render();
+
+
+})();
+
+</script>
+
+</body>
+</html>

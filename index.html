@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="お金の余力">
+<meta name="apple-mobile-web-app-title" content="お金の余力">
+<title>お金の余力</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#020617;
+  --card:#111827;
+  --card2:#1e293b;
+  --line:#334155;
+  --muted:#94a3b8;
+  --blue:#2563eb;
+  --green:#4ade80;
+  --yellow:#facc15;
+  --orange:#fb923c;
+  --red:#f87171
+}
+
+*{
+  box-sizing:border-box;
+  min-width:0
+}
+
+html,
+body{
+  margin:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:#f8fafc
+}
+
+.app{
+  width:100%;
+  max-width:540px;
+  margin:0 auto;
+  padding:18px 12px calc(42px + env(safe-area-inset-bottom))
+}
+
+h1{
+  font-size:24px;
+  margin:6px 0
+}
+
+.sub,
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55
+}
+
+.card{
+  width:100%;
+  background:var(--card);
+  border:1px solid #1e293b;
+  border-radius:20px;
+  padding:15px;
+  margin-top:14px;
+  overflow:hidden
+}
+
+.title{
+  font-size:16px;
+  font-weight:900;
+  margin-bottom:5px
+}
+
+.label,
+label{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  margin:12px 0 6px
+}
+
+input,
+select,
+button{
+  font:inherit;
+  max-width:100%
+}
+
+input,
+select{
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid #475569;
+  border-radius:12px;
+  background:var(--card2);
+  color:#fff;
+  font-size:16px
+}
+
+button{
+  border:0;
+  border-radius:12px;
+  padding:12px;
+  font-weight:900;
+  cursor:pointer
+}
+
+.primary{
+  background:var(--blue);
+  color:#fff;
+  width:100%;
+  margin-top:12px
+}
+
+.ghost{
+  background:#334155;
+  color:#fff
+}
+
+.danger{
+  background:#7f1d1d;
+  color:#fff
+}
+
+.grid3,
+.grid2,
+.summary,
+.row{
+  display:grid;
+  gap:8px
+}
+
+.grid3{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+
+.grid2,
+.summary,
+.row{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.total{
+  text-align:center;
+  background:#0f172a;
+  border-radius:17px;
+  padding:16px;
+  margin-top:11px
+}
+
+.total strong{
+  display:block;
+  font-size:34px;
+  margin-top:3px;
+  overflow-wrap:anywhere
+}
+
+.mini{
+  background:var(--card2);
+  border-radius:12px;
+  padding:10px 6px;
+  text-align:center;
+  font-size:11px
+}
+
+.mini b{
+  display:block;
+  font-size:15px;
+  margin-top:3px;
+  overflow-wrap:anywhere
+}
+
+.parking{
+  background:#172554;
+  border-color:#1d4ed8
+}
+
+.weekdays{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px
+}
+
+.weekday{
+  margin:0
+}
+
+.weekday input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none
+}
+
+.weekday span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:40px;
+  border-radius:9px;
+  background:var(--card2);
+  border:1px solid #475569;
+  font-size:12px;
+  font-weight:900
+}
+
+.weekday input:checked + span{
+  background:var(--blue);
+  border-color:var(--blue)
+}
+
+.result{
+  text-align:center;
+  background:#0f172a;
+  border-radius:18px;
+  padding:20px
+}
+
+.amount{
+  font-size:38px;
+  font-weight:900;
+  overflow-wrap:anywhere
+}
+
+.status{
+  font-weight:900
+}
+
+.daily{
+  text-align:center;
+  background:#052e2b;
+  border:1px solid #047857;
+  border-radius:17px;
+  padding:16px;
+  margin-top:11px;
+  color:var(--green)
+}
+
+.daily strong{
+  display:block;
+  font-size:29px;
+  margin:4px;
+  overflow-wrap:anywhere
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+  margin-top:9px
+}
+
+.tabs button{
+  background:var(--card2);
+  color:#cbd5e1;
+  padding:10px 3px;
+  font-size:11px;
+  white-space:normal
+}
+
+.tabs button.active{
+  background:var(--blue);
+  color:#fff
+}
+
+.hidden{
+  display:none !important
+}
+
+.error{
+  color:#fca5a5;
+  font-size:12px;
+  margin-top:8px
+}
+
+.entry{
+  background:var(--card2);
+  border-radius:12px;
+  padding:11px;
+  margin-top:8px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center
+}
+
+.entry b,
+.entry small{
+  overflow-wrap:anywhere
+}
+
+.entry small{
+  color:var(--muted);
+  display:block;
+  margin-top:4px
+}
+
+.amt{
+  font-weight:900;
+  white-space:nowrap
+}
+
+.expense,
+.advance{
+  color:#fb7185
+}
+
+.income{
+  color:var(--green)
+}
+
+.transfer{
+  color:#60a5fa
+}
+
+.chartStats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin:10px 0
+}
+
+.chartStat{
+  background:var(--card2);
+  border-radius:11px;
+  padding:8px 4px;
+  text-align:center;
+  font-size:10px;
+  color:var(--muted)
+}
+
+.chartStat b{
+  display:block;
+  color:#fff;
+  font-size:13px;
+  margin-top:3px;
+  overflow-wrap:anywhere
+}
+
+.chartWrap{
+  width:100%;
+  background:#fff;
+  border-radius:13px;
+  padding:4px;
+  overflow:hidden
+}
+
+.chartWrap canvas{
+  display:block;
+  width:100%;
+  height:250px
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:17px
+}
+
+.note{
+  text-align:center;
+  color:#64748b;
+  font-size:11px;
+  margin-top:17px
+}
+
+.buttonRow{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px
+}
+
+.buttonRow .primary{
+  margin-top:0
+}
+
+@media(max-width:440px){
+  .app{
+    padding-left:10px;
+    padding-right:10px
+  }
+
+  .card{
+    padding:13px
+  }
+
+  .grid3{
+    grid-template-columns:1fr
+  }
+
+  .row,
+  .grid2{
+    grid-template-columns:1fr
+  }
+
+  .tabs{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
+  .amount{
+    font-size:34px
+  }
+
+  .chartWrap canvas{
+    height:230px
+  }
+}
+
+@media(max-width:340px){
+  .summary,
+  .chartStats,
+  .buttonRow{
+    grid-template-columns:1fr
+  }
+
+  .weekdays{
+    gap:2px
+  }
+
+  .weekday span{
+    font-size:11px;
+    height:38px
+  }
+
+  .amount{
+    font-size:30px
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<h1>💰 お金の余力</h1>
+
+<div class="sub">
+口座・PayPay・財布、帳簿、会社立替、交通費、余力推移をまとめて管理
+</div>
+
+
+<section class="card">
+
+<div class="title">
+💼 お金の置き場所
+</div>
+
+<div class="grid3">
+
+<div>
+<label for="bank">
+🏦 口座
+</label>
+
+<input
+  id="bank"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+
+<div>
+<label for="paypay">
+📱 PayPay
+</label>
+
+<input
+  id="paypay"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+
+<div>
+<label for="cash">
+👛 財布
+</label>
+
+<input
+  id="cash"
+  type="number"
+  inputmode="numeric"
+  min="0">
+</div>
+
+</div>
+
+
+<div class="total">
+
+<span>
+合計残高
+</span>
+
+<strong id="assetTotal">
+¥0
+</strong>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+⚙️ 余力設定
+</div>
+
+<label for="incomeFuture">
+次の給料までに入る予定のお金
+</label>
+
+<input
+  id="incomeFuture"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="fixedCost">
+その他、これから確実に出ていくお金
+</label>
+
+<input
+  id="fixedCost"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="keep">
+最低これだけは残す
+</label>
+
+<input
+  id="keep"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<label for="payday">
+📅 次の給料日
+</label>
+
+<input
+  id="payday"
+  type="date">
+
+</section>
+
+
+<section class="card">
+
+<div class="title">
+📅 次月25日の入金予定
+</div>
+
+<div class="muted">
+交通費と会社立替返金は、今使える余力とは別に「あとで入るお金」として表示します。
+</div>
+
+
+<label for="transportAllowance">
+翌月の交通費支給額
+</label>
+
+<input
+  id="transportAllowance"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<div class="summary">
+
+<div class="mini">
+
+交通費支給
+
+<b id="transportFuture">
+¥0
+</b>
+
+</div>
+
+
+<div class="mini">
+
+今月の駐車場支出
+
+<b id="parkingSpentMonth">
+¥0
+</b>
+
+</div>
+
+</div>
+
+
+<div class="summary">
+
+<div class="mini">
+
+交通費の差引余裕
+
+<b id="transportNet">
+¥0
+</b>
+
+</div>
+
+
+<div class="mini">
+
+会社立替返金予定
+
+<b id="advanceFuture">
+¥0
+</b>
+
+</div>
+
+</div>
+
+
+<div class="total">
+
+<span id="futureDateLabel">
+次月25日 入金予定合計
+</span>
+
+<strong id="futureTotal">
+¥0
+</strong>
+
+</div>
+
+</section>
+
+
+<section class="card parking">
+
+<div class="title">
+🚗 コインパーキング
+</div>
+
+<div class="muted">
+帳簿でカテゴリを「駐車場」にして記録した日は支払済みとして、給料日前までの残り駐車日数から除外します。
+</div>
+
+
+<label for="parkingPrice">
+1日あたりの駐車料金
+</label>
+
+<input
+  id="parkingPrice"
+  type="number"
+  inputmode="numeric"
+  min="0">
+
+
+<div class="label">
+使う曜日
+</div>
+
+
+<div class="weekdays">
+
+<label class="weekday">
+<input id="day1" type="checkbox">
+<span>月</span>
+</label>
+
+<label class="weekday">
+<input id="day2" type="checkbox">
+<span>火</span>
+</label>
+
+<label class="weekday">
+<input id="day3" type="checkbox">
+<span>水</span>
+</label>
+
+<label class="weekday">
+<input id="day4" type="checkbox">
+<span>木</span>
+</label>
+
+<label class

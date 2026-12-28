@@ -1,1 +1,932 @@
-https://onedrive.live.com/?cid=24C1CD3D755DA396&id=24C1CD3D755DA396!s66d213b3f3214d27870dc0c32935ebc3
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<title>お金の余力</title>
+<style>
+:root{color-scheme:dark;--bg:#020617;--card:#111827;--box:#1e293b;--muted:#94a3b8;--blue:#2563eb;--green:#4ade80}
+*{box-sizing:border-box;min-width:0}
+html,body{width:100%;margin:0;overflow-x:hidden}
+body{color:#f8fafc;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{width:100%;max-width:540px;margin:auto;padding:18px 10px 48px}
+h1{margin:6px 0;font-size:24px}
+.card{width:100%;margin-top:14px;padding:14px;overflow:hidden;background:var(--card);border:1px solid #1e293b;border-radius:20px}
+.title{font-size:17px;font-weight:900}
+.sub,.muted{color:var(--muted);font-size:13px;line-height:1.55}
+label{display:block;margin:12px 0 6px;font-size:13px;font-weight:800}
+input,select,button{max-width:100%;font:inherit}
+input,select{width:100%;padding:12px;color:#fff;background:var(--box);border:1px solid #475569;border-radius:12px;font-size:16px}
+button{padding:12px;border:0;border-radius:12px;font-weight:900;cursor:pointer}
+.primary{width:100%;margin-top:12px;color:#fff;background:var(--blue)}
+.ghost{color:#fff;background:#334155}
+.danger{width:100%;margin-top:15px;color:#fff;background:#7f1d1d}
+.grid3,.summary,.row,.buttons{display:grid;gap:8px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary,.row,.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.total,.result{margin-top:11px;padding:17px;text-align:center;background:#0f172a;border-radius:17px}
+.total strong,.amount{display:block;font-size:34px;font-weight:900;overflow-wrap:anywhere}
+.mini{padding:10px 5px;text-align:center;background:var(--box);border-radius:12px;font-size:11px}
+.mini b{display:block;margin-top:3px;font-size:15px;overflow-wrap:anywhere}
+.parking{background:#172554;border-color:#1d4ed8}
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.weekday{margin:0;position:relative}
+.weekday input{position:absolute;opacity:0}
+.weekday span{display:flex;align-items:center;justify-content:center;height:40px;background:var(--box);border:1px solid #475569;border-radius:9px;font-size:12px;font-weight:900}
+.weekday input:checked+span{background:var(--blue);border-color:var(--blue)}
+.weekday input:focus-visible+span{outline:3px solid #facc15}
+.daily{margin-top:11px;padding:16px;color:var(--green);text-align:center;background:#052e2b;border:1px solid #047857;border-radius:17px}
+.daily strong{display:block;font-size:28px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.tabs button{padding:10px 3px;color:#cbd5e1;background:var(--box);font-size:11px}
+.tabs .active{color:#fff;background:var(--blue)}
+.hidden{display:none!important}
+.error{margin-top:8px;color:#fca5a5;font-size:12px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px;padding:11px;background:var(--box);border-radius:12px}
+.entry b,.entry small{overflow-wrap:anywhere}
+.entry small{display:block;margin-top:4px;color:var(--muted)}
+.amt{font-weight:900;white-space:nowrap}
+.expense,.advance{color:#fb7185}
+.income{color:#4ade80}
+.transfer{color:#60a5fa}
+.chartStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.chartstat{padding:8px 4px;text-align:center;color:var(--muted);background:var(--box);border-radius:11px;font-size:10px}
+.chartstat b{display:block;color:#fff;font-size:13px}
+.chartWrap{width:100%;padding:4px;overflow:hidden;background:#fff;border-radius:13px}
+.chartWrap canvas{display:block;width:100%;height:230px}
+.notice{display:none;margin-top:9px;padding:10px;color:#bbf7d0;background:#052e2b;border:1px solid #047857;border-radius:11px;font-size:12px}
+.notice.show{display:block}
+.empty{padding:17px;color:var(--muted);text-align:center}
+.note{margin-top:17px;color:#64748b;text-align:center;font-size:11px}
+.parking-setting{margin-top:13px;padding:12px;background:#0f172a;border:1px solid #475569;border-radius:14px}
+.parking-setting summary{cursor:pointer;font-weight:900}
+.parking-setting .subcard{padding:12px;margin-top:12px;background:#1e293b;border-radius:12px}
+.parking-setting .subcard.off{border-left:4px solid #fb7185}
+.parking-setting .subcard.on{border-left:4px solid #4ade80}
+.parking-setting .subcard h3{font-size:15px;margin:0 0 8px}
+.parking-setting .subcard button{width:100%}
+.pink{background:#be185d;color:white}
+.green{background:#15803d;color:white}
+.parking-line{font-size:12px;line-height:1.8;color:#cbd5e1;margin-top:9px}
+.rule-list{margin-top:12px}
+.rule-actions{display:flex;gap:5px}
+.rule-actions button{padding:8px;font-size:12px}
+.rule-badge{font-size:12px;font-weight:900}
+.rule-badge.off{color:#fda4af}
+.rule-badge.on{color:#86efac}
+.rule-form-error{font-size:12px;color:#fda4af;margin-top:8px}
+.range-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+@media(max-width:440px){.grid3,.row{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){.summary,.buttons,.chartStats,.range-fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+<h1>💰 お金の余力</h1>
+<div class="sub">残高・帳簿・駐車場・会社立替・交通費をまとめて管理</div>
+<div id="migrationMessage" class="notice"></div>
+
+<section class="card">
+<div class="title">💼 お金の置き場所</div>
+<div class="grid3">
+<div><label for="bank">🏦 口座</label><input id="bank" type="number" inputmode="numeric" min="0"></div>
+<div><label for="paypay">📱 PayPay</label><input id="paypay" type="number" inputmode="numeric" min="0"></div>
+<div><label for="cash">👛 財布</label><input id="cash" type="number" inputmode="numeric" min="0"></div>
+</div>
+<div class="total">合計残高<strong id="assetTotal">¥0</strong></div>
+</section>
+
+<section class="card">
+<div class="title">⚙️ 余力設定</div>
+<label for="incomeFuture">次の給料までに入る予定のお金</label>
+<input id="incomeFuture" type="number" inputmode="numeric" min="0">
+<label for="fixedCost">その他、これから確実に出ていくお金</label>
+<input id="fixedCost" type="number" inputmode="numeric" min="0">
+<label for="keep">最低これだけは残す</label>
+<input id="keep" type="number" inputmode="numeric" min="0">
+<label for="payday">📅 次の給料日</label>
+<input id="payday" type="date">
+</section>
+
+<section class="card">
+<div class="title">📅 次回の入金予定</div>
+<div class="muted">会社立替と交通費は予定額だけに反映し、口座残高へは自動加算しません。25日が土日なら直前の金曜日を表示します。</div>
+<label for="transportAllowance">翌月の交通費支給額</label>
+<input id="transportAllowance" type="number" inputmode="numeric" min="0">
+<div class="summary">
+<div class="mini">交通費支給<b id="transportFuture">¥0</b></div>
+<div class="mini">今月の駐車場支出<b id="parkingSpentMonth">¥0</b></div>
+</div>
+<div class="summary">
+<div class="mini">交通費の差引余裕<b id="transportNet">¥0</b></div>
+<div class="mini">会社立替返金予定<b id="advanceFuture">¥0</b></div>
+</div>
+<div class="total"><span id="futureDateLabel">次回入金予定合計</span><strong id="futureTotal">¥0</strong></div>
+</section>
+
+<section class="card parking">
+<div class="title">🚗 コインパーキング</div>
+<div class="muted">帳簿で「駐車場」を記録した日は支払済みとして残り日数から除外します。</div>
+<label for="parkingPrice">1日あたりの駐車料金</label>
+<input id="parkingPrice" type="number" inputmode="numeric" min="0">
+<label>使う曜日</label>
+<div class="weekdays">
+<label class="weekday"><input id="day1" type="checkbox"><span>月</span></label>
+<label class="weekday"><input id="day2" type="checkbox"><span>火</span></label>
+<label class="weekday"><input id="day3" type="checkbox"><span>水</span></label>
+<label class="weekday"><input id="day4" type="checkbox"><span>木</span></label>
+<label class="weekday"><input id="day5" type="checkbox"><span>金</span></label>
+<label class="weekday"><input id="day6" type="checkbox"><span>土</span></label>
+<label class="weekday"><input id="day0" type="checkbox"><span>日</span></label>
+</div>
+
+<details class="parking-setting" id="parkingSettings">
+<summary>📅 駐車日の個別設定 <span id="ruleCount" class="muted">0件</span></summary>
+<div class="muted">休業日は減算、土曜出勤などの臨時駐車日は加算。登録済みの設定は編集・削除できます。</div>
+
+<div class="subcard off">
+<h3>🔴 駐車しない日を追加</h3>
+<label for="offMode">登録方法</label>
+<select id="offMode">
+<option value="single">日付指定（1日）</option>
+<option value="range">期間指定（連休）</option>
+</select>
+<div id="offSingle">
+<label for="offDate">日付</label><input id="offDate" type="date">
+</div>
+<div id="offRange" class="range-fields hidden">
+<div><label for="offStart">開始日</label><input id="offStart" type="date"></div>
+<div><label for="offEnd">終了日</label><input id="offEnd" type="date"></div>
+</div>
+<label for="offReason">理由（任意）</label>
+<input id="offReason" placeholder="例：年末年始・有給" maxlength="80">
+<button type="button" class="primary pink" id="addOff">駐車しない日として追加</button>
+</div>
+
+<div class="subcard on">
+<h3>🟢 臨時で駐車する日を追加</h3>
+<label for="onMode">登録方法</label>
+<select id="onMode">
+<option value="single">日付指定（1日）</option>
+<option value="range">期間指定（連続）</option>
+</select>
+<div id="onSingle">
+<label for="onDate">日付</label><input id="onDate" type="date">
+</div>
+<div id="onRange" class="range-fields hidden">
+<div><label for="onStart">開始日</label><input id="onStart" type="date"></div>
+<div><label for="onEnd">終了日</label><input id="onEnd" type="date"></div>
+</div>
+<label for="onReason">理由（任意）</label>
+<input id="onReason" placeholder="例：土曜出勤" maxlength="80">
+<button type="button" class="primary green" id="addOn">駐車する日として追加</button>
+</div>
+
+<div id="ruleError" class="rule-form-error" role="alert"></div>
+<h3 style="font-size:15px">登録済みの駐車日設定</h3>
+<div id="parkingRuleList" class="rule-list"></div>
+<div class="muted">※同じ日への重複登録は後から登録した設定を優先します。編集して保存するまでは元の設定を保持します。</div>
+</details>
+
+<div class="summary" style="margin-top:12px">
+<div class="mini">残り駐車日数<b id="parkingDays">−</b></div>
+<div class="mini">駐車場確保額<b id="parkingTotal">¥0</b></div>
+</div>
+<div id="parkingBreakdown" class="parking-line" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<div class="result">🔥 今使ってOKな余力<div id="room" class="amount">¥0</div><div id="status"></div></div>
+<div class="summary">
+<div class="mini">支出後残高<b id="after">¥0</b></div>
+<div class="mini">死守ライン<b id="keepOut">¥0</b></div>
+</div>
+<div class="daily">☕ 1日あたり使える金額<strong id="daily">−</strong><span id="daysText">給料日を入力してな</span></div>
+<label for="wish">🛒 欲しいものはいくら？</label>
+<input id="wish" type="number" inputmode="numeric" min="0" placeholder="例：9680">
+<div class="mini" style="margin-top:9px"><b id="wishResult">金額を入れると判定するで</b><span id="wishDaily"></span></div>
+</section>
+
+<section class="card">
+<div class="title">🧾 帳簿に追加</div>
+<div class="tabs" id="txTabs">
+<button type="button" class="active" data-type="expense">支出</button>
+<button type="button" data-type="income">収入</button>
+<button type="button" data-type="transfer">振替</button>
+<button type="button" data-type="advance">会社立替</button>
+</div>
+<div class="row">
+<div><label for="txDate">日付</label><input id="txDate" type="date"></div>
+<div><label for="txAmount">金額</label><input id="txAmount" type="number" inputmode="numeric" min="1"></div>
+</div>
+<div id="normalFields">
+<div class="row">
+<div><label id="accountLabel" for="txAccount">支払元</label>
+<select id="txAccount"><option value="bank">口座</option><option value="paypay">PayPay</option><option value="cash">財布</option></select></div>
+<div id="categoryWrap"><label for="txCategory">カテゴリ</label>
+<select id="txCategory"><option>食費</option><option>駐車場</option><option>娯楽</option><option>買い物</option><option>給与・収入</option><option>その他</option></select></div>
+</div>
+</div>
+<div id="advanceHint" class="hidden muted" style="margin-top:10px">会社のための一時払いです。当月分を翌月の返金予定へ集計します。</div>
+<div id="transferFields" class="hidden">
+<div class="row">
+<div><label for="txFrom">振替元</label><select id="txFrom"><option value="bank">口座</option><option value="paypay">PayPay</option><option value="cash">財布</option></select></div>
+<div><label for="txTo">振替先</label><select id="txTo"><option value="paypay">PayPay</option><option value="bank">口座</option><option value="cash">財布</option></select></div>
+</div>
+</div>
+<label for="txMemo">メモ</label>
+<input id="txMemo" autocomplete="off" placeholder="例：昼食、備品、ゲーム">
+<button type="button" id="addTx" class="primary">記録する</button>
+<div id="txError" class="error"></div>
+</section>
+
+<section class="card">
+<div class="title">📈 余力の推移</div>
+<div class="chartStats">
+<div class="chartstat">現在<b id="chartCurrent">¥0</b></div>
+<div class="chartstat">前回比<b id="chartDiff">¥0</b></div>
+<div class="chartstat">記録日数<b id="chartCount">0日</b></div>
+</div>
+<div class="chartWrap"><canvas id="chart"></canvas></div>
+<div class="summary">
+<div class="mini">通常支出合計<b id="expenseTotal">¥0</b></div>
+<div class="mini">会社立替合計<b id="advanceTotal">¥0</b></div>
+</div>
+</section>
+
+<section class="card">
+<div class="title">📚 帳簿履歴</div>
+<div id="ledger"></div>
+<div class="title" style="margin-top:20px">💾 データ管理</div>
+<div class="buttons">
+<button type="button" id="backupData" class="primary">バックアップ</button>
+<button type="button" id="restoreData" class="ghost">復元</button>
+</div>
+<input id="restoreFile" type="file" accept="application/json,.json" class="hidden">
+<div id="backupMessage" class="muted" style="margin-top:8px"></div>
+<button type="button" id="resetAll" class="danger">全データを初期化</button>
+</section>
+<div class="note">データはこの端末のブラウザ内に保存されます。</div>
+</main>
+
+<script>
+(()=>{
+'use strict';
+
+const $=id=>document.getElementById(id);
+const KEY='moneyYoryokuV4';
+const OLD_KEYS=[
+'moneyYoryokuV4','moneyYoryokuV5','moneyYoryokuV6',
+'moneyYoryokuV7','moneyYoryoku','money-yoryoku'
+];
+
+const defaults={
+bank:0,paypay:0,cash:0,incomeFuture:0,fixedCost:0,
+keep:40000,payday:'',parkingPrice:1000,
+transportAllowance:20000,
+days:{0:false,1:true,2:true,3:true,4:true,5:true,6:false},
+wish:'',ledger:[],snapshots:[],parkingRules:[]
+};
+
+const clone=x=>JSON.parse(JSON.stringify(x));
+const numberValue=v=>Number.isFinite(Number(v))?Math.max(0,Number(v)):0;
+const yen=v=>(v<0?'-':'')+'¥'+Math.abs(Math.round(v)).toLocaleString('ja-JP');
+
+function safeParse(raw){
+try{
+const value=JSON.parse(raw);
+if(!value||typeof value!=='object'||Array.isArray(value))return null;
+const d=value.state||value;
+return d&&typeof d==='object'&&!Array.isArray(d)?d:null;
+}catch{return null;}
+}
+
+function dataScore(v){
+return (Array.isArray(v.ledger)?v.ledger.length:0)*1000+
+(Array.isArray(v.snapshots)?v.snapshots.length:0)*100+
+['bank','paypay','cash','payday'].filter(k=>v[k]).length;
+}
+
+function validISO(s){
+if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+const [y,m,d]=s.split('-').map(Number);
+const x=new Date(y,m-1,d);
+return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d;
+}
+
+function normalizeRules(x){
+if(!Array.isArray(x))return [];
+return x.filter(r=>r&&['off','on'].includes(r.type)&&
+validISO(r.start)&&validISO(r.end)&&r.start<=r.end)
+.map(r=>({
+id:String(r.id||('pr-'+Math.random())),
+type:r.type,start:r.start,end:r.end,
+reason:String(r.reason||'').slice(0,80)
+}));
+}
+
+function rescueData(){
+const found=[],seen=new Set();
+function consider(k){
+if(seen.has(k))return;
+seen.add(k);
+const d=safeParse(localStorage.getItem(k));
+if(d)found.push({key:k,data:d,score:dataScore(d)});
+}
+OLD_KEYS.forEach(consider);
+for(let i=0;i<localStorage.length;i++){
+const k=localStorage.key(i);
+if(k&&/money|yoryoku|余力/i.test(k))consider(k);
+}
+if(!found.length)return {data:clone(defaults),rescued:false};
+found.sort((a,b)=>b.score-a.score);
+const best=found[0].data;
+const merged={
+...defaults,...best,
+days:{...defaults.days,...(best.days||{})},
+ledger:[],snapshots:[],parkingRules:[]
+};
+const tx=new Map(),sn=new Map(),rules=new Map();
+found.slice().reverse().forEach(source=>{
+(Array.isArray(source.data.ledger)?source.data.ledger:[])
+.forEach(v=>tx.set(v.id||[
+v.type,v.date,v.amount,v.account,v.from,v.to,v.category,v.memo
+].join('|'),v));
+(Array.isArray(source.data.snapshots)?source.data.snapshots:[])
+.forEach(v=>{
+if(v&&validISO(v.date))sn.set(v.date,{
+date:v.date,room:Number(v.room)||0
+});
+});
+normalizeRules(source.data.parkingRules)
+.forEach(v=>rules.set(v.id,v));
+});
+merged.ledger=[...tx.values()].sort((a,b)=>
+String(a.date||'').localeCompare(String(b.date||'')));
+merged.snapshots=[...sn.values()]
+.sort((a,b)=>a.date.localeCompare(b.date)).slice(-90);
+merged.parkingRules=[...rules.values()];
+return {
+data:merged,
+rescued:found.length>1||found[0].key!==KEY
+};
+}
+
+const rescueResult=rescueData();
+let state=rescueResult.data;
+state.days={...defaults.days,...(state.days||{})};
+state.ledger=Array.isArray(state.ledger)?state.ledger:[];
+state.snapshots=Array.isArray(state.snapshots)?state.snapshots:[];
+state.parkingRules=normalizeRules(state.parkingRules);
+
+let transactionType='expense';
+let editingRuleId=null;
+
+const inputIds=[
+'bank','paypay','cash','incomeFuture','fixedCost',
+'keep','payday','parkingPrice','transportAllowance','wish'
+];
+
+function dateISO(d){
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,'0'),
+String(d.getDate()).padStart(2,'0')
+].join('-');
+}
+function todayISO(){return dateISO(new Date());}
+function parseDate(v){
+if(!validISO(v))return null;
+const [y,m,d]=v.split('-').map(Number);
+return new Date(y,m-1,d);
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+
+function loadInputs(){
+inputIds.forEach(id=>$(id).value=state[id]??'');
+for(let i=0;i<7;i++)$('day'+i).checked=!!state.days[i];
+$('txDate').value=todayISO();
+}
+function syncInputs(){
+inputIds.forEach(id=>state[id]=$(id).value);
+for(let i=0;i<7;i++)state.days[i]=$('day'+i).checked;
+save();render();
+}
+
+function effectiveRule(iso){
+let found=null;
+for(const r of state.parkingRules){
+if(r.start<=iso&&iso<=r.end)found=r.type;
+}
+return found;
+}
+
+function parkingInfo(){
+const end=parseDate(state.payday),d=parseDate(todayISO());
+if(!end)return null;
+if(end<=d)return {count:0,base:0,minus:0,plus:0,paid:0};
+const paid=new Set(
+state.ledger.filter(x=>x.type==='expense'&&x.category==='駐車場')
+.map(x=>x.date)
+);
+let count=0,base=0,minus=0,plus=0,paidCount=0;
+while(d<end){
+const iso=dateISO(d);
+const normal=!!state.days[d.getDay()];
+const rule=effectiveRule(iso);
+const wanted=rule==='off'?false:rule==='on'?true:normal;
+if(normal)base++;
+if(normal&&rule==='off')minus++;
+if(!normal&&rule==='on')plus++;
+if(wanted){
+if(paid.has(iso))paidCount++;
+else count++;
+}
+d.setDate(d.getDate()+1);
+}
+return {count,base,minus,plus,paid:paidCount};
+}
+
+function parkingCount(){return parkingInfo()?.count??null;}
+
+function daysLeft(){
+const end=parseDate(state.payday),d=parseDate(todayISO());
+if(!end)return null;
+if(end<d)return 0;
+let n=0;
+while(d<=end){n++;d.setDate(d.getDate()+1);}
+return n;
+}
+
+function calculateMetrics(){
+const assets=numberValue(state.bank)+
+numberValue(state.paypay)+numberValue(state.cash);
+const parkingDays=parkingCount();
+const parking=(parkingDays??0)*numberValue(state.parkingPrice);
+const after=assets+numberValue(state.incomeFuture)-
+numberValue(state.fixedCost)-parking;
+return {
+assets,parkingDays,parking,after,
+room:after-numberValue(state.keep),
+days:daysLeft()
+};
+}
+
+function monthData(){
+const now=new Date();
+const prefix=now.getFullYear()+'-'+
+String(now.getMonth()+1).padStart(2,'0')+'-';
+const parking=state.ledger.filter(x=>
+x.type==='expense'&&x.category==='駐車場'&&
+x.date?.startsWith(prefix))
+.reduce((t,x)=>t+numberValue(x.amount),0);
+const advance=state.ledger.filter(x=>
+x.type==='advance'&&x.date?.startsWith(prefix))
+.reduce((t,x)=>t+numberValue(x.amount),0);
+const due=new Date(now.getFullYear(),now.getMonth()+1,25);
+if(due.getDay()===6)due.setDate(due.getDate()-1);
+else if(due.getDay()===0)due.setDate(due.getDate()-2);
+return {parking,advance,due};
+}
+
+function recordSnapshot(){
+const m=calculateMetrics(),d=todayISO();
+const last=state.snapshots.at(-1);
+if(last&&last.date===d)last.room=m.room;
+else state.snapshots.push({date:d,room:m.room});
+state.snapshots=state.snapshots.slice(-90);
+}
+
+function escapeHtml(v){
+return String(v).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function renderRules(){
+const box=$('parkingRuleList');
+$('ruleCount').textContent=state.parkingRules.length+'件';
+if(!state.parkingRules.length){
+box.innerHTML='<div class="empty">まだ登録はありません</div>';
+return;
+}
+box.innerHTML=state.parkingRules.map(r=>`
+<div class="entry">
+<div>
+<span class="rule-badge ${r.type}">
+${r.type==='off'?'🔴 駐車しない':'🟢 臨時駐車'}
+</span><br>
+<b>${escapeHtml(r.start)}
+${r.start!==r.end?' ～ '+escapeHtml(r.end):''}</b>
+<small>${escapeHtml(r.reason||'理由なし')}</small>
+</div>
+<div class="rule-actions">
+<button type="button" class="ghost editRule" data-id="${escapeHtml(r.id)}">編集</button>
+<button type="button" class="ghost deleteRule" data-id="${escapeHtml(r.id)}">削除</button>
+</div>
+</div>`).join('');
+box.querySelectorAll('.editRule').forEach(b=>
+b.onclick=()=>editRule(b.dataset.id));
+box.querySelectorAll('.deleteRule').forEach(b=>
+b.onclick=()=>deleteRule(b.dataset.id));
+}
+
+function toggleMode(type){
+const range=$(type+'Mode').value==='range';
+$(type+'Single').classList.toggle('hidden',range);
+$(type+'Range').classList.toggle('hidden',!range);
+}
+
+function addRule(type){
+$('ruleError').textContent='';
+const range=$(type+'Mode').value==='range';
+const start=$(type+(range?'Start':'Date')).value;
+const end=range?$(type+'End').value:start;
+const reason=$(type+'Reason').value.trim();
+
+if(!validISO(start)||!validISO(end)||start>end){
+$('ruleError').textContent='正しい日付を選んでな（開始日は終了日以前）。';
+return;
+}
+const a=parseDate(start),b=parseDate(end);
+let days=0;
+while(a<=b&&days<=366){
+days++;a.setDate(a.getDate()+1);
+}
+if(days>366){
+$('ruleError').textContent='登録できる期間は最大366日やで。';
+return;
+}
+if(editingRuleId){
+const index=state.parkingRules.findIndex(r=>r.id===editingRuleId);
+if(index>=0)state.parkingRules.splice(index,1);
+editingRuleId=null;
+}
+state.parkingRules.push({
+id:'pr-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+type,start,end,reason
+});
+save();render();
+$(type+'Reason').value='';
+$('ruleError').textContent='登録したで。';
+}
+
+function deleteRule(id){
+const i=state.parkingRules.findIndex(r=>r.id===id);
+if(i<0)return;
+if(!confirm('この駐車日設定を削除する？'))return;
+state.parkingRules.splice(i,1);
+if(editingRuleId===id)editingRuleId=null;
+save();render();
+}
+
+function editRule(id){
+const r=state.parkingRules.find(x=>x.id===id);
+if(!r)return;
+editingRuleId=id;
+const mode=r.start===r.end?'single':'range';
+$(r.type+'Mode').value=mode;
+toggleMode(r.type);
+$(r.type+'Date').value=r.start;
+$(r.type+'Start').value=r.start;
+$(r.type+'End').value=r.end;
+$(r.type+'Reason').value=r.reason;
+$(r.type+'Reason').focus();
+$('ruleError').textContent=
+'修正して「追加」を押すと上書きするで。途中でやめても元の設定は残るよ。';
+}
+
+function render(){
+const m=calculateMetrics(),mo=monthData();
+const allow=numberValue(state.transportAllowance);
+const pi=parkingInfo();
+
+$('assetTotal').textContent=yen(m.assets);
+$('parkingDays').textContent=
+m.parkingDays===null?'−':m.parkingDays+'日';
+$('parkingTotal').textContent=yen(m.parking);
+$('parkingBreakdown').textContent=pi?
+`通常 ${pi.base}日 − 休業 ${pi.minus}日 ＋ 臨時 ${pi.plus}日 − 支払済み ${pi.paid}日 ＝ 残り ${pi.count}日`:
+'給料日を設定すると計算の内訳を表示します';
+
+$('room').textContent=yen(m.room);
+$('after').textContent=yen(m.after);
+$('keepOut').textContent=yen(numberValue(state.keep));
+$('transportFuture').textContent=yen(allow);
+$('parkingSpentMonth').textContent=yen(mo.parking);
+$('transportNet').textContent=yen(allow-mo.parking);
+$('advanceFuture').textContent=yen(mo.advance);
+$('futureTotal').textContent=yen(allow+mo.advance);
+$('futureDateLabel').textContent=
+(mo.due.getMonth()+1)+'月'+mo.due.getDate()+'日 入金予定合計';
+
+$('status').textContent=
+m.room>=30000?'◎ 余裕あり':
+m.room>=10000?'○ まだ余力あり':
+m.room>=0?'△ そろそろ慎重に':'⚠ 死守ライン割れ';
+$('status').style.color=
+m.room>=30000?'#4ade80':
+m.room>=10000?'#facc15':
+m.room>=0?'#fb923c':'#f87171';
+
+if(m.days===null){
+$('daily').textContent='−';
+$('daysText').textContent='給料日を入力してな';
+}else if(m.days===0){
+$('daily').textContent='−';
+$('daysText').textContent='給料日を今日以降に設定してな';
+}else{
+$('daily').textContent=yen(Math.max(0,m.room)/m.days)+' / 日';
+$('daysText').textContent='今日を含めてあと '+m.days+'日';
+}
+
+if(state.wish===''){
+$('wishResult').textContent='金額を入れると判定するで';
+$('wishDaily').textContent='';
+}else{
+const r=m.room-numberValue(state.wish);
+$('wishResult').textContent=r<0?
+'⚠ 死守ラインを '+yen(Math.abs(r))+' 割る':
+(r<10000?'△ 買えるけど残り ':'◎ 買っても余力 ')+yen(r);
+$('wishDaily').textContent=m.days?
+'　買った後 '+yen(Math.max(0,r)/m.days)+' / 日':'';
+}
+renderRules();
+renderLedger();
+drawChart();
+}
+
+const accountName=k=>({
+bank:'口座',paypay:'PayPay',cash:'財布'
+}[k]||k);
+
+function renderLedger(){
+let ex=0,ad=0;
+state.ledger.forEach(x=>{
+if(x.type==='expense')ex+=numberValue(x.amount);
+if(x.type==='advance')ad+=numberValue(x.amount);
+});
+$('expenseTotal').textContent=yen(ex);
+$('advanceTotal').textContent=yen(ad);
+const box=$('ledger');
+if(!state.ledger.length){
+box.innerHTML='<div class="empty">まだ記録はありません</div>';
+return;
+}
+box.innerHTML=[...state.ledger].reverse().map(x=>{
+const sign=['expense','advance'].includes(x.type)?'-':
+x.type==='income'?'+':'↔';
+const info=x.type==='transfer'?
+accountName(x.from)+' → '+accountName(x.to):
+x.type==='advance'?
+accountName(x.account)+'・会社立替':
+accountName(x.account)+'・'+x.category;
+return `
+<div class="entry">
+<div>
+<b>${escapeHtml(x.date)}　${escapeHtml(x.memo||x.category||'記録')}</b>
+<small>${escapeHtml(info)}</small>
+</div>
+<div>
+<span class="amt ${escapeHtml(x.type)}">${sign}${yen(x.amount)}</span><br>
+<button type="button" class="ghost deleteEntry"
+data-id="${escapeHtml(x.id)}"
+style="padding:6px 9px;margin-top:5px">削除</button>
+</div>
+</div>`;
+}).join('');
+box.querySelectorAll('.deleteEntry').forEach(b=>
+b.onclick=()=>deleteTransaction(b.dataset.id));
+}
+
+function addTransaction(){
+const amount=numberValue($('txAmount').value);
+const transactionDate=$('txDate').value;
+const memo=$('txMemo').value.trim();
+$('txError').textContent='';
+if(!validISO(transactionDate)||amount<=0){
+$('txError').textContent='日付と1円以上の金額を入力してな';
+return;
+}
+const tx={
+id:Date.now().toString(),
+type:transactionType,
+date:transactionDate,amount,memo
+};
+if(transactionType==='transfer'){
+tx.from=$('txFrom').value;
+tx.to=$('txTo').value;
+if(tx.from===tx.to){
+$('txError').textContent='振替元と振替先は別にしてな';
+return;
+}
+if(numberValue(state[tx.from])<amount){
+$('txError').textContent='残高が足りへんで';
+return;
+}
+state[tx.from]=numberValue(state[tx.from])-amount;
+state[tx.to]=numberValue(state[tx.to])+amount;
+}else{
+tx.account=$('txAccount').value;
+tx.category=transactionType==='advance'?
+'会社立替':$('txCategory').value;
+if(['expense','advance'].includes(transactionType)){
+if(numberValue(state[tx.account])<amount){
+$('txError').textContent='残高が足りへんで';
+return;
+}
+state[tx.account]=numberValue(state[tx.account])-amount;
+}else{
+state[tx.account]=numberValue(state[tx.account])+amount;
+}
+}
+state.ledger.push(tx);
+recordSnapshot();
+save();
+loadInputs();
+$('txAmount').value='';
+$('txMemo').value='';
+render();
+}
+
+function deleteTransaction(id){
+const i=state.ledger.findIndex(x=>String(x.id)===id);
+if(i<0)return;
+const x=state.ledger[i];
+if(['expense','advance'].includes(x.type)){
+state[x.account]=numberValue(state[x.account])+numberValue(x.amount);
+}else if(x.type==='income'){
+state[x.account]=Math.max(0,
+numberValue(state[x.account])-numberValue(x.amount));
+}else{
+state[x.from]=numberValue(state[x.from])+numberValue(x.amount);
+state[x.to]=Math.max(0,
+numberValue(state[x.to])-numberValue(x.amount));
+}
+state.ledger.splice(i,1);
+recordSnapshot();
+save();
+loadInputs();
+render();
+}
+
+function shortAmount(v){
+return Math.abs(v)>=10000?(v/10000).toFixed(1)+'万':Math.round(v);
+}
+
+function drawChart(){
+const c=$('chart'),ctx=c.getContext('2d');
+const data=state.snapshots.length?state.snapshots:
+[{date:todayISO(),room:calculateMetrics().room}];
+const ratio=window.devicePixelRatio||1;
+const w=Math.max(260,c.parentElement.clientWidth-8),h=230;
+c.width=w*ratio;c.height=h*ratio;
+ctx.setTransform(ratio,0,0,ratio,0,0);
+ctx.clearRect(0,0,w,h);
+const vals=data.map(x=>Number(x.room)||0);
+const rawMin=Math.min(...vals,0);
+const rawMax=Math.max(...vals,1000);
+const margin=Math.max(1000,(rawMax-rawMin)*.15);
+const min=rawMin-margin,max=rawMax+margin,span=max-min||1;
+const L=44,R=10,T=20,B=30,pw=w-L-R,ph=h-T-B;
+const current=vals.at(-1);
+const diff=data.length>1?current-vals.at(-2):0;
+$('chartCurrent').textContent=yen(current);
+$('chartDiff').textContent=(diff>0?'+':'')+yen(diff);
+$('chartCount').textContent=data.length+'日';
+ctx.font='10px sans-serif';
+for(let i=0;i<4;i++){
+const v=max-span*i/3,y=T+ph*i/3;
+ctx.strokeStyle='#e2e8f0';
+ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+ctx.fillStyle='#475569';ctx.textAlign='right';
+ctx.fillText(shortAmount(v),L-5,y+3);
+}
+ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();
+data.forEach((x,i)=>{
+const px=data.length===1?L+pw/2:L+pw*i/(data.length-1);
+const py=T+(max-x.room)/span*ph;
+i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+});
+ctx.stroke();
+ctx.fillStyle='#475569';
+ctx.textAlign='left';
+ctx.fillText(data[0].date.slice(5),L,h-7);
+ctx.textAlign='right';
+ctx.fillText(data.at(-1).date.slice(5),w-R,h-7);
+}
+
+function backupData(){
+inputIds.forEach(id=>state[id]=$(id).value);
+for(let i=0;i<7;i++)state.days[i]=$('day'+i).checked;
+save();
+const blob=new Blob([
+JSON.stringify({
+app:'お金の余力',version:'7.4',
+exportedAt:new Date().toISOString(),state
+},null,2)
+],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='money-yoryoku-backup-'+todayISO()+'.json';
+document.body.appendChild(a);
+a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('backupMessage').textContent='バックアップを作成しました。';
+}
+
+function restoreData(file){
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const parsed=JSON.parse(reader.result);
+const incoming=parsed.state||parsed;
+if(!incoming||typeof incoming!=='object'||
+Array.isArray(incoming)||
+!Array.isArray(incoming.ledger)||
+!Array.isArray(incoming.snapshots)){
+throw Error('invalid backup');
+}
+if(!confirm('現在のデータをバックアップの内容で置き換える？'))return;
+state={
+...defaults,...incoming,
+days:{...defaults.days,...(incoming.days||{})},
+ledger:incoming.ledger,
+snapshots:incoming.snapshots,
+parkingRules:normalizeRules(incoming.parkingRules)
+};
+save();loadInputs();render();
+$('backupMessage').textContent='復元しました。';
+}catch{
+$('backupMessage').textContent=
+'復元できませんでした。現在のデータは変更していません。';
+}finally{
+$('restoreFile').value='';
+}
+};
+reader.readAsText(file);
+}
+
+inputIds.forEach(id=>{
+$(id).oninput=syncInputs;
+$(id).onchange=syncInputs;
+});
+for(let i=0;i<7;i++)$('day'+i).onchange=syncInputs;
+
+['off','on'].forEach(type=>{
+$(type+'Mode').onchange=()=>toggleMode(type);
+$('add'+(type==='off'?'Off':'On')).onclick=()=>addRule(type);
+});
+
+document.querySelectorAll('#txTabs button').forEach(b=>
+b.onclick=()=>{
+document.querySelectorAll('#txTabs button').forEach(x=>
+x.classList.remove('active'));
+b.classList.add('active');
+transactionType=b.dataset.type;
+$('normalFields').classList.toggle('hidden',transactionType==='transfer');
+$('transferFields').classList.toggle('hidden',transactionType!=='transfer');
+$('advanceHint').classList.toggle('hidden',transactionType!=='advance');
+$('categoryWrap').classList.toggle('hidden',transactionType==='advance');
+$('accountLabel').textContent=
+transactionType==='income'?'入金先':
+transactionType==='advance'?'立替の支払元':'支払元';
+});
+
+$('addTx').onclick=addTransaction;
+$('backupData').onclick=backupData;
+$('restoreData').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=e=>restoreData(e.target.files[0]);
+
+$('resetAll').onclick=()=>{
+if(
+confirm('旧版を含む全データを初期化しますか？')&&
+confirm('本当にすべて削除しますか？復元にはバックアップが必要です。')
+){
+OLD_KEYS.forEach(k=>localStorage.removeItem(k));
+location.reload();
+}
+};
+
+window.onresize=drawChart;
+
+loadInputs();
+
+if(rescueResult.rescued){
+$('migrationMessage').textContent=
+'旧バージョンのデータ候補を読み込みました。入力・記録・バックアップをするまで保存先は上書きしません。';
+$('migrationMessage').classList.add('show');
+}
+
+// 起動しただけでは保存データを上書きしない
+render();
+
+})();
+</script>
+</body>
+</html>
